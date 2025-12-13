@@ -2,97 +2,146 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Vault Scholars TODO App</title>
+  <title>TODO App</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- CSS: base styles, layout, then components -->
-  <link rel="stylesheet" href="assets/css/base.css" />
-  <link rel="stylesheet" href="assets/css/layout.css" />
-  <link rel="stylesheet" href="assets/css/components.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+
+    header, footer {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .task-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    button {
+      cursor: pointer;
+    }
+  </style>
 </head>
+
 <body>
-  <header class="app-header">
-    <h1 class="app-title">My TODOs</h1>
-    <p class="app-tagline">A simple task manager built with HTML, CSS &amp; JavaScript.</p>
+  <header>
+    <h1>My TODOs</h1>
+    <p>A simple task manager</p>
   </header>
 
-  <main class="app-main">
-    <section class="card" aria-labelledby="add-task-heading">
-      <h2 id="add-task-heading" class="section-title">Add a new task</h2>
-      <form id="add-task-form" class="task-form">
-        <div class="form-row">
-          <label for="task-title">Task</label>
-          <input
-            type="text"
-            id="task-title"
-            name="title"
-            placeholder="Example: Finish math homework"
-            required
-          />
-        </div>
+  <main>
+    <section class="card">
+      <h2>Add a task</h2>
 
-        <div class="form-row">
-          <label for="task-category">Category (optional)</label>
-          <input
-            type="text"
-            id="task-category"
-            name="category"
-            placeholder="School, Home, Work..."
-          />
-        </div>
-
-        <div class="form-row">
-          <label for="task-due-date">Due date (optional)</label>
-          <input
-            type="date"
-            id="task-due-date"
-            name="dueDate"
-          />
-        </div>
-
-        <button type="submit" class="btn primary-btn">Add task</button>
+      <form id="task-form">
+        <input type="text" id="task-input" placeholder="Enter a task" required />
+        <button type="submit">Add</button>
       </form>
     </section>
 
-    <section class="card" aria-labelledby="task-list-heading">
-      <div class="task-list-header">
-        <h2 id="task-list-heading" class="section-title">Your tasks</h2>
-        <!-- You can turn these into real filters later -->
-      </div>
-
-      <ul id="task-list" class="task-list" aria-live="polite">
-        <!-- Placeholder task example (students should delete in their final version) -->
-        <li class="task-item example-task">
-          <div class="task-item-left">
-            <input type="checkbox" class="task-checkbox" />
-
-            <div class="task-main">
-              <p class="task-title">Example Task (delete me)</p>
-              <p class="task-meta">School • 2025-12-01</p>
-            </div>
-          </div>
-
-          <div class="task-actions">
-            <button type="button" class="task-delete-btn">Delete</button>
-          </div>
-        </li>
-      </ul>
-
-      <p id="empty-state" class="empty-state">
-        No tasks yet. Add your first task above!
-      </p>
+    <section class="card">
+      <h2>Your tasks</h2>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-message">No tasks yet.</p>
     </section>
   </main>
 
-  <footer class="app-footer">
-    <p>
-      Built as a learning project in the Vault Scholars program.
-    </p>
+  <footer>
+    <p>Learning project</p>
   </footer>
 
-  <!-- JavaScript: storage helpers, DOM helpers, then app logic -->
-  <script defer src="assets/js/storage.js"></script>
-  <script defer src="assets/js/dom.js"></script>
-  <script defer src="assets/js/app.js"></script>
+  <script>
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    const form = document.getElementById("task-form");
+    const input = document.getElementById("task-input");
+    const list = document.getElementById("task-list");
+    const emptyMessage = document.getElementById("empty-message");
+
+    function saveTasks() {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      list.innerHTML = "";
+
+      if (tasks.length === 0) {
+        emptyMessage.style.display = "block";
+        return;
+      } else {
+        emptyMessage.style.display = "none";
+      }
+
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        li.className = "task-item";
+
+        const span = document.createElement("span");
+        span.textContent = task.text;
+        if (task.completed) {
+          span.classList.add("completed");
+        }
+
+        span.addEventListener("click", () => {
+          task.completed = !task.completed;
+          saveTasks();
+          renderTasks();
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => {
+          tasks.splice(index, 1);
+          saveTasks();
+          renderTasks();
+        });
+
+        li.appendChild(span);
+        li.appendChild(deleteBtn);
+        list.appendChild(li);
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const taskText = input.value.trim();
+      if (taskText === "") return;
+
+      tasks.push({
+        text: taskText,
+        completed: false
+      });
+
+      saveTasks();
+      renderTasks();
+      input.value = "";
+    });
+
+    renderTasks();
+  </script>
 </body>
 </html>
