@@ -61,6 +61,20 @@ EXPECTED OUTPUT OF renderTasks():
 // - Show the empty state message when there are no tasks
 function renderTasks(tasks, listElement, emptyStateElement) {
   // TODO: Implement rendering logic
+  
+  listElement.innerHTML= "";
+  
+ if (tasks.length === 0) {
+  emptyStateElement.style.display ="block";
+  return; 
+ }
+  
+  emptyStateElement.style.display = "none";
+
+tasks.forEach(task => {
+  const li = createTaskElement(task);
+  listElement.appendChild(li);
+});
 }
 
 
@@ -70,15 +84,74 @@ function renderTasks(tasks, listElement, emptyStateElement) {
 // - Add the correct classes to each element
 // - Make the checkbox checked if the task is completed
 // - NOT add event listeners (app.js will handle that)
+
+// Create and return one <li> element
 function createTaskElement(task) {
   // TODO: Implement element creation logic
-}
+//<li>
+  const liEl = document.createElement("li");
+  liEl.classList.add("task-item");
+  liEl.dataset.id = task.id;
+  const leftEl = document.createElement("div");
+leftEl.classList.add("task-item-left");
+
+  // Checkbox
+const checkboxEl = document.createElement ("input");
+checkboxEl.setAttribute("type", "checkbox");
+checkboxEl.classList.add("task-checkbox");
+checkboxEl.checked = task.completed;
+
+// MainEl
+const mainEl = document.createElement("div");
+  mainEl.classList.add("task-main");
+
+  // Title
+const titleEl = document.createElement("p");
+titleEl.classList.add("task-title");
+titleEl.textContent = task.title
+
+  // Meta Info
+  let metaEl = null;
+  if (task.meta){
+    metaEl = document.createElement("p");
+    metaEl.classList.add("task-meta");
+    metaEl.textContent = task.meta;
+  }
+
+// MainEl
+  mainEl.appendChild(titleEl) ;
+  if (metaEl) mainEl.appendChild(metaEl) ;
+  
+  // leftEl
+leftEl.appendChild(checkboxEl);
+leftEl.appendChild(mainEl);
+
+  // ActionsEl
+  const actionsEl = document.createElement("div");
+  actionsEl.classList.add("task-actions");
 
 
+  //  Delete Button
+ const deleteBtn = document.createElement("button");
+  deleteBtn.classList.add("task-delete-btn");
+  deleteBtn.textContent = "Delete";
+  actionsEl.appendChild(deleteBtn);
 
+// Final <li>
+  liEl.appendChild(leftEl);
+  liEl.appendChild(actionsEl);
+
+// Return Element
+  return liEl;
+} 
+  
 // This function should:
 // - Reset the form
 // - Put focus back on the task title input
 function clearTaskForm(form) {
   // TODO: Reset the form and focus the title input
+  form.reset();
+  form.querySelector("#task-title").focus();
 }
+
+

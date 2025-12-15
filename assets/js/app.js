@@ -15,11 +15,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // When starting the app:
   // - Load tasks from localStorage
+  tasks = loadTasks();
+
   // - Update nextTaskId so it doesn't conflict
+  if (tasks.length === 0) {
+    nextTaskId = 1;
+  } else {
+    const allIds = tasks.map(t => t.id);      // Collect all IDs
+    const highestId = Math.max(...allIds);    // Find the highest ID
+    nextTaskId = highestId + 1;               // Assign next ID
+  }
+
   // - Show tasks on the page
   // TODO: Load tasks and render them
-
-
+  renderTasks(tasks, taskList, emptyState);
 
   // When the user submits the form to add a task:
   form.addEventListener("submit", (event) => {
@@ -27,16 +36,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // What should happen here:
     // - Read values from the form (title, category, due date)
+    const title = form.querySelector("#task-title").value.trim();
+    const category = form.querySelector("#task-category").value.trim();
+    const dueDate = form.querySelector("#task-due-date").value;
+
     // - Validate that the title is not empty
+    if (title === "") {
+      alert("Task title cannot be empty!");
+      return;
+    }
+
     // - Create a new task object
     // - Add it to the tasks array
     // - Save updated tasks to localStorage
     // - Update the page to show the new task
     // - Clear the form
     // TODO: Add a new task
+    let meta = "";
+    if (category && dueDate) {
+      meta = category + " • " + dueDate;
+    } else if (category) {
+      meta = category;
+    } else if (dueDate) {
+      meta = dueDate;
+    }
+
+    const newTask = {
+      id: nextTaskId++,  // Assign ID and increment
+      title: title,
+      meta: meta,
+      completed: false
+    };
+
+    tasks.push(newTask);
+    saveTasks(tasks);
+
+    renderTasks(tasks, taskList, emptyState);
+    clearTaskForm(form);
   });
-
-
 
   // When clicking inside the task list (“event delegation”):
   taskList.addEventListener("click", (event) => {
@@ -54,16 +91,29 @@ document.addEventListener("DOMContentLoaded", () => {
       // - Save updated tasks
       // - Update the page
       // TODO: Toggle completed state
+      const task = tasks.find(t => t.id === taskId);
+
+      if (task) {
+        task.completed = !task.completed;
+        saveTasks(tasks);
+        renderTasks(tasks, taskList, emptyState);
+      }
       return;
     }
 
     // If the delete button was clicked:
-    if (target.classList.contains("task-delete-btn")) {
+    if (
+      target.classList.contains("task-delete-btn") ||
+      target.classList.contains("delete-btn")
+    ) {
       // What should happen here:
       // - Remove the task from the tasks array
       // - Save updated tasks
       // - Update the page
       // TODO: Delete the task
+      tasks = tasks.filter(t => t.id !== taskId);
+      saveTasks(tasks);
+      renderTasks(tasks, taskList, emptyState);
       return;
     }
   });
