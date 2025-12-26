@@ -52,7 +52,8 @@ EXPECTED OUTPUT OF renderTasks():
 
 <p id="empty-state">No tasks yet. Add your first task above!</p>
 */
-
+const emptyStateElement = document.getElementById("empty-state");
+const listElement = document.getElementById("task-list");
 // This function should:
 // - Clear the current task list
 // - Loop through the tasks array
@@ -60,7 +61,25 @@ EXPECTED OUTPUT OF renderTasks():
 // - Add each <li> to the <ul>
 // - Show the empty state message when there are no tasks
 function renderTasks(tasks, listElement, emptyStateElement) {
+    if (!Array.isArray(tasks) || tasks.length === 0) {
+      emptyStateElement.style.display = 'block';
+      listElement.style.display = 'none';
+      return;
+    }
+      else{
+        emptyStateElement.style.display = 'none';
+        listElement.style.display = 'block';
+        listElement.innerHTML = '';
+
+    tasks.forEach(task => {
+      const taskElement = createTaskElement(task);
+      if (taskElement) {
+      listElement.appendChild(taskElement);
+      }
+
+    });
   // TODO: Implement rendering logic
+}
 }
 
 
@@ -71,6 +90,52 @@ function renderTasks(tasks, listElement, emptyStateElement) {
 // - Make the checkbox checked if the task is completed
 // - NOT add event listeners (app.js will handle that)
 function createTaskElement(task) {
+  const listItem = document.createElement("li");
+  listItem.classList.add("task-item");
+  listItem.setAttribute("data-id", task.id);
+  
+  if (task.completed) {
+    listItem.classList.add("completed");
+  }
+
+  const leftDiv = document.createElement("div");
+  leftDiv.classList.add("task-item-left");
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.classList.add("task-checkbox");
+  checkbox.checked = task.completed;
+
+  const mainDiv = document.createElement("div");
+  mainDiv.classList.add("task-main");
+  const title = document.createElement("p");
+  title.classList.add("task-title");
+  title.textContent = task.title;
+
+  mainDiv.appendChild(title);
+
+  if (task.category || task.dueDate) {
+    const meta = document.createElement("p");
+    meta.classList.add("task-meta");
+    meta.textContent = `${task.category || ""} ${task.category && task.dueDate ? "•" : ""} ${task.dueDate || ""}`.trim();
+    mainDiv.appendChild(meta);
+  }
+
+  leftDiv.appendChild(checkbox);
+  leftDiv.appendChild(mainDiv);
+
+const actionsDiv = document.createElement("div");
+actionsDiv.classList.add("task-actions");
+const deleteBtn = document.createElement("button");
+deleteBtn.type = "button";
+deleteBtn.classList.add("task-delete-btn");
+deleteBtn.textContent = "Delete";
+
+actionsDiv.appendChild(deleteBtn);
+
+listItem.appendChild(leftDiv);
+listItem.appendChild(actionsDiv);
+
+return listItem;
   // TODO: Implement element creation logic
 }
 
@@ -79,6 +144,9 @@ function createTaskElement(task) {
 // This function should:
 // - Reset the form
 // - Put focus back on the task title input
-function clearTaskForm(form) {
+function clearTaskForm(form){
+      form.reset();
+  const titleInput = form.querySelector("input, textarea");
+  if (titleInput) titleInput.focus();
   // TODO: Reset the form and focus the title input
 }
