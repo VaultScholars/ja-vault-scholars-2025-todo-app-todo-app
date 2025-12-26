@@ -3,20 +3,20 @@
  */
 
 :root {
-  --color-bg: #0f172a;          /* dark slate background */
-  --color-surface: #020617;     /* slightly darker card */
-  --color-surface-soft: #111827;
-  --color-accent: #38bdf8;      /* cyan */
-  --color-accent-soft: #0ea5e9;
-  --color-text: #e5e7eb;        /* light gray */
-  --color-text-muted: #9ca3af;  /* muted gray */
-  --color-danger: #f97373;
+  --color-bg: radial-gradient(#ffff, #f4b02a);          /* radial sunshine background */
+  --color-surface: #170502;     /* slightly darker card */
+  --color-surface-soft: #3a113a;
+  --color-accent: #f307ac;      /* cyan */
+  --color-accent-soft: #fa68da;
+  --color-text: #ffffff;        /* light gray */
+  --color-text-muted: #574a5c;  /* muted gray */
+  --color-danger: #fa4d4d;
 
   --radius-sm: 0.4rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
 
-  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.6);
+  --shadow-soft: 0 10px 30px rgba(253, 187, 45, 01);
 
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
     "Segoe UI", sans-serif;
@@ -37,16 +37,19 @@ body {
 body {
   min-height: 100vh;
   font-family: var(--font-sans);
-  background: radial-gradient(circle at top, #1d4ed8 0, #020617 45%, #020617 100%);
+  background: radial-gradient(circle at center, #ffff 0, #ffdd9a 45%, #f4b02a 100%);
   color: var(--color-text);
 }
 
 /* Typography helpers */
 
 .app-title {
-  font-size: clamp(2.1rem, 3.2vw, 2.7rem);
+  font-size: clamp(2.2rem, 3.3vw, 2.8rem);
   letter-spacing: 0.03em;
   margin: 0;
+  color: #442234;
+  font-family: 'Shrikhand', system-ui;
+  font-weight: 400px;
 }
 
 .app-tagline {
@@ -71,4 +74,15 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.category-tabs {
+  font-family:var(--font-sans);
+  font-weight: bold;
+}
+
+.category-tabs button {
+  font-family:var(--font-sans);
+  font-size: 0.2rem;
+  font-weight: bold;
 }

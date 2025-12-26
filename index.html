@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <title>Vault Scholars TODO App</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
+<style>@import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');</style>
   <!-- CSS: base styles, layout, then components -->
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/layout.css" />
@@ -12,14 +12,14 @@
 </head>
 <body>
   <header class="app-header">
-    <h1 class="app-title">My TODOs</h1>
+    <h1 class="app-title">🪘TangoTask💃</h1>
     <p class="app-tagline">A simple task manager built with HTML, CSS &amp; JavaScript.</p>
   </header>
 
   <main class="app-main">
     <section class="card" aria-labelledby="add-task-heading">
       <h2 id="add-task-heading" class="section-title">Add a new task</h2>
-      <form id="add-task-form" class="task-form">
+      <form id="add-task-form" class="task-form" method = "post">
         <div class="form-row">
           <label for="task-title">Task</label>
           <input
@@ -33,12 +33,19 @@
 
         <div class="form-row">
           <label for="task-category">Category (optional)</label>
-          <input
+          <select id="task-category">
+            <option value="" disabled selected hidden>School, Home, Work...</option>
+            <option value="home">Home</option>
+            <option value="school">School</option>
+            <option value="work">Work</option>
+            <option value="other">Other</option>
+          </select> 
+          <!--<input
             type="text"
             id="task-category"
             name="category"
             placeholder="School, Home, Work..."
-          />
+          />-->
         </div>
 
         <div class="form-row">
@@ -61,26 +68,19 @@
       </div>
 
       <ul id="task-list" class="task-list" aria-live="polite">
-        <!-- Placeholder task example (students should delete in their final version) -->
-        <li class="task-item example-task">
-          <div class="task-item-left">
-            <input type="checkbox" class="task-checkbox" />
 
-            <div class="task-main">
-              <p class="task-title">Example Task (delete me)</p>
-              <p class="task-meta">School • 2025-12-01</p>
-            </div>
-          </div>
-
-          <div class="task-actions">
-            <button type="button" class="task-delete-btn">Delete</button>
-          </div>
-        </li>
       </ul>
 
       <p id="empty-state" class="empty-state">
         No tasks yet. Add your first task above!
       </p>
+    <div id= "category-tabs" class= "category-tabs"> Tabs:
+      <button class="category-tabs all-tab" data-category="all"><span class="dot"></span>All</button>
+      <button class="category-tabs home-tab" data-category="home"><span class="dot"></span>Home</button>
+      <button class="category-tabs school-tab" data-category="school"><span class="dot"></span>School</button>
+      <button class="category-tabs work-tab" data-category="work"><span class="dot"></span>Work</button>
+      <button class="category-tabs other-tab" data-category="other"><span class="dot"></span>Other</button>
+    </div>
     </section>
   </main>
 

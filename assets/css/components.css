@@ -58,7 +58,7 @@
   gap: 0.6rem;
   padding: 0.55rem 0.65rem;
   border-radius: var(--radius-md);
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(94, 4, 56, 0.8);
   border: 1px solid rgba(148, 163, 184, 0.35);
 }
 
@@ -83,8 +83,9 @@
 }
 
 .task-meta {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  color: #c29948;
+  font-weight: bold;
 }
 
 .task-actions {
@@ -98,8 +99,9 @@
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   border: 1px solid rgba(248, 113, 113, 0.6);
-  background: rgba(127, 29, 29, 0.2);
+  background: rgba(163, 58, 10, 0.2);
   color: #fecaca;
+  margin-left: 70%;
 }
 
 .task-delete-btn:hover {
@@ -115,7 +117,10 @@
 .task-item.completed .task-title {
   text-decoration: line-through;
 }
-
+.completed{
+  opacity: 0.7;
+  text-decoration: line-through;
+}
 /* Empty state */
 
 .empty-state {
@@ -123,3 +128,84 @@
   font-size: 0.9rem;
   color: var(--color-text-muted);
 }
+
+.category-tabs{
+  display:flex;
+  gap: 10px;
+  margin-bottom: 1px;
+}
+
+.category-tabs button{
+  border-width: 0.28cap;
+  border-color: grey;
+  padding: 1px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.6rem;
+  background: white;
+  transition: 0.2s ease;
+}
+
+.dot {
+  width: 2px;
+  height: 10px;
+  border-radius: 50%;
+  padding: 0.5px 5px;
+  margin-right: 0.1px;
+  font-weight: bolder;
+  font-family: 'Shrikhand';
+  font-size: xx-large;
+  align-items:center;
+}
+
+.all-tab:hover,
+.category-tabs.all-tab.active{
+  border: 4px solid #ffe91f;
+
+}
+.all-tab .dot{
+  background-color:#ffe91f;
+  color:#ffe91f;
+}
+
+.home-tab:hover,
+.category-tabs.home-tab.active{
+  border: 4px solid #1fadff;
+
+}
+.home-tab .dot{
+  background-color:#1fadff;
+  color: #1fadff;
+}
+
+.school-tab:hover,
+.category-tabs.school-tab.active{
+  border: 4px solid #ff1ff4;
+
+}
+.school-tab .dot{
+  background-color:#ff1ff4;
+  color: #ff1ff4;
+}
+
+.work-tab:hover,
+.category-tabs.work-tab.active{
+  border: 4px solid #fd3557;
+
+}
+.work-tab .dot{
+  background-color:#fd3557;
+  color: #fd3557;
+}
+
+.other-tab:hover,
+.category-tabs.other-tab.active{
+  border: 4px solid #4cff1f;
+
+}
+.other-tab .dot{
+  background-color:#4cff1f;
+  color: #4cff1f;
+}
+
+

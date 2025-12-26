@@ -43,11 +43,31 @@
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(148, 163, 184, 0.35);
-  background-color: rgba(15, 23, 42, 0.8);
+  background-color: rgba(94, 4, 56, 0.8);
+  color: var(--color-text);
+}
+#task-category {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background-color: rgba(94, 4, 56, 0.8);
   color: var(--color-text);
 }
 
 .form-row input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.form-row select {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background-color: rgba(15, 23, 42, 0.8);
+  color: var(--color-text);
+}
+
+.form-row select:focus {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }

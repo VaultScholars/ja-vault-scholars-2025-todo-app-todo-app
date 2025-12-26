@@ -25,14 +25,20 @@ const STORAGE_KEY = "vault_scholars_todo_tasks";
 // - Convert it back into an array
 // - Return an empty array if nothing is stored yet
 function loadTasks() {
+  const tasks = localStorage.getItem("STORAGE_KEY");
+  if (!tasks) {return [];
+
+  }
   // TODO: Return parsed tasks from localStorage
+  return JSON.parse(tasks);
 }
 
 
 
 // This function should:
 // - Convert the array of tasks into a JSON string
-// - Save it to localStorage using STORAGE_KEY
+// - Save it to localStorage using STORAGE_KEY "setItem(keyName, keyValue)"
 function saveTasks(tasks) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
   // TODO: Save tasks to localStorage
 }
