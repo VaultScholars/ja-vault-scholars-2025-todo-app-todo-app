@@ -3,24 +3,38 @@
  */
 
 :root {
-  --color-bg: #0f172a;          /* dark slate background */
-  --color-surface: #020617;     /* slightly darker card */
-  --color-surface-soft: #111827;
-  --color-accent: #38bdf8;      /* cyan */
-  --color-accent-soft: #0ea5e9;
-  --color-text: #e5e7eb;        /* light gray */
-  --color-text-muted: #9ca3af;  /* muted gray */
-  --color-danger: #f97373;
+  /* Backgrounds */
+  --color-bg: #fff5f7;           /* soft peachy background */
+  --color-surface: #ffe8ef;      /* slightly darker card */
+  --color-surface-soft: #ffdce5; /* gentle card highlight */
 
+  /* Primary Accents */
+  --color-accent: #f79ca9;       /* soft coral pink */
+  --color-accent-soft: #fbb1c2;  /* lighter coral highlight */
+
+  /* Secondary Accents */
+  --color-accent-secondary: #c7a4f9;      /* soft lavender */
+  --color-accent-secondary-soft: #e6d6fa; /* pastel lavender highlight */
+  --color-accent-tertiary: #7ed6d6;       /* soft teal */
+  --color-accent-tertiary-soft: #c2f0f0;  /* light teal highlight */
+
+  /* Text */
+  --color-text: #b44747;         /* dark chocolate brown for readability */
+  --color-text-muted: #a08c9e;   /* muted lavender-gray for secondary text */
+  --color-danger: #ff6b6b;       /* warm coral-red for warnings/errors */
+
+  /* Border radius */
   --radius-sm: 0.4rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
 
-  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.6);
+  /* Shadows */
+  --shadow-soft: 0 10px 30px rgba(247, 156, 169, 0.4); /* soft coral-pink shadow */
 
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-    "Segoe UI", sans-serif;
+  /* Fonts */
+  --font-sans: "Poppins", sans-serif; /* modern, rounded font */
 }
+
 
 *,
 *::before,

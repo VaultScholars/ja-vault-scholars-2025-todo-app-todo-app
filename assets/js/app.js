@@ -1,44 +1,49 @@
-// app.js
-// This file controls what the app does.
-// Students will fill in the logic for adding, updating, and deleting tasks.
-
-// The array where all tasks will be stored
-let tasks = [];
-
-// ID counter for new tasks
-let nextTaskId = 1;
-
 document.addEventListener("DOMContentLoaded", () => {
+  // Grab form and task list elements
   const form = document.getElementById("add-task-form");
   const taskList = document.getElementById("task-list");
   const emptyState = document.getElementById("empty-state");
 
-  // When starting the app:
-  // - Load tasks from localStorage
-  // - Update nextTaskId so it doesn't conflict
-  // - Show tasks on the page
-  // TODO: Load tasks and render them
+  // Load tasks from localStorage
+  let tasks = loadTasks();
 
+  // Initial render
+  renderTasks(tasks, taskList, emptyState);
 
-
-  // When the user submits the form to add a task:
+  // Add new task
   form.addEventListener("submit", (event) => {
-    event.preventDefault();
+    event.preventDefault(); // Prevent page reload
 
-    // What should happen here:
-    // - Read values from the form (title, category, due date)
-    // - Validate that the title is not empty
-    // - Create a new task object
-    // - Add it to the tasks array
-    // - Save updated tasks to localStorage
-    // - Update the page to show the new task
-    // - Clear the form
-    // TODO: Add a new task
+    const titleInput = document.getElementById("task-title");
+    const categoryInput = document.getElementById("task-category");
+    const dueDateInput = document.getElementById("task-due-date");
+
+    const title = titleInput.value.trim();
+    const category = categoryInput.value;
+    const dueDate = dueDateInput.value;
+
+    // Validate title
+    if (title === "") {
+      alert("Task title cannot be empty");
+      return;
+    }
+
+    // Create new task object
+    const newTask = {
+      id: tasks.length ? Math.max(...tasks.map(t => t.id)) + 1 : 1,
+      title,
+      category,
+      dueDate,
+      completed: false
+    };
+
+    tasks.push(newTask); // Add to array
+    saveTasks(tasks); // Save to localStorage
+    renderTasks(tasks, taskList, emptyState); // Update UI
+    clearTaskForm(form); // Reset form and focus
   });
 
-
-
-  // When clicking inside the task list (“event delegation”):
+  // Event delegation for toggle complete and delete
   taskList.addEventListener("click", (event) => {
     const target = event.target;
     const listItem = target.closest(".task-item");
@@ -46,24 +51,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const taskId = Number(listItem.dataset.id);
 
-    // If the checkbox was clicked:
+    // Toggle completed state
     if (target.classList.contains("task-checkbox")) {
-      // What should happen here:
-      // - Find the matching task in the array
-      // - Toggle its completed state
-      // - Save updated tasks
-      // - Update the page
-      // TODO: Toggle completed state
+      const task = tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.completed = !task.completed;
+      saveTasks(tasks);
+      renderTasks(tasks, taskList, emptyState);
       return;
     }
 
-    // If the delete button was clicked:
+    // Delete task
     if (target.classList.contains("task-delete-btn")) {
-      // What should happen here:
-      // - Remove the task from the tasks array
-      // - Save updated tasks
-      // - Update the page
-      // TODO: Delete the task
+      tasks = tasks.filter(t => t.id !== taskId);
+      saveTasks(tasks);
+      renderTasks(tasks, taskList, emptyState);
       return;
     }
   });
